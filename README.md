@@ -27,7 +27,7 @@ Roteador FreeBSD com a WAN na rede de acesso `192.168.X.0/24` (gateway `192.168.
 | **1. Sistema operacional** | **FreeBSD 15.1-RELEASE**, arm64 (kernel GENERIC), instalação padrão, sem distribuição de firewall pronta. Em desenvolvimento roda em VM no UTM (QEMU) num Mac Apple Silicon | [docs/arquitetura.md](docs/arquitetura.md) |
 | **2. Aplicações** | **PF** (base do FreeBSD): NAT, firewall e DNAT · **dnsmasq** (pacote): só DHCP, com o DNS desligado · **sysctl/rc.conf**: roteamento IPv4 · **netcat**: servidor e cliente TCP do teste de DNAT · **tcpdump** e **pfctl**: inspeção · **doas**: root na VM de desenvolvimento | [docs/arquitetura.md](docs/arquitetura.md#aplicações-utilizadas) |
 | **3. Como implementar a LAN** | Preencher `config/lab.env` e rodar `sh scripts/apply.sh` como root | [docs/instalacao.md](docs/instalacao.md) |
-| **4. Como validar** | `sh scripts/status.sh` e os roteiros `tests/01` a `tests/05` (conectividade, NAT, isolamento, DHCP e DNAT) | [docs/validacao.md](docs/validacao.md) |
+| **4. Como validar** | `sh scripts/status.sh` e os roteiros `tests/01` a `tests/06` (conectividade, NAT, isolamento, DHCP, DNAT e bloqueio de ping para fora) | [docs/validacao.md](docs/validacao.md) |
 | **5. Limitações conhecidas** | Ambiente virtual, um cliente por link no UTM, só IPv4, entre outras | [docs/limitacoes.md](docs/limitacoes.md) |
 
 ## Execução rápida (no roteador, como root)
@@ -58,6 +58,7 @@ Para desfazer: `sh scripts/rollback.sh --sim` (mantém a WAN, para não perder o
 | 03 | Isolamento de segmento | [tests/03-isolation.md](tests/03-isolation.md) | OK (após corrigir uma falha, ver `docs/validacao.md`) |
 | 04 | DHCP, reserva, leases e logs | [tests/04-dhcp.md](tests/04-dhcp.md) | OK |
 | 05 | DNAT TCP 80 → 8080 com netcat | [tests/05-dnat.md](tests/05-dnat.md) | OK |
+| 06 | Firewall impede ping para fora do segmento | [tests/06-icmp-saida.md](tests/06-icmp-saida.md) | Pendente |
 | 06 | Persistência após reinício | [docs/validacao.md](docs/validacao.md) | OK |
 
 As evidências estão em [docs/evidencias/](docs/evidencias/).
@@ -68,7 +69,7 @@ As evidências estão em [docs/evidencias/](docs/evidencias/).
 config/   lab.env.example, pf.conf.template, dnsmasq.conf.template
 scripts/  00-check-prerequisites, 01-setup-network, 02-setup-firewall, 03-setup-dhcp,
           apply, status, rollback (POSIX sh, FreeBSD)
-tests/    roteiros 01-05, tcp-server.sh (servidor do DNAT), collect-evidence.sh
+tests/    roteiros 01-06, tcp-server.sh (servidor do DNAT), collect-evidence.sh
 docs/     arquitetura, instalacao, validacao, limitacoes, evidencias/
 entrega/  checklist.md e config-renderizada/ (pf.conf, dnsmasq.conf e rc.conf finais, sintaxe validada)
 ```

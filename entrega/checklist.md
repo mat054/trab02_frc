@@ -9,7 +9,7 @@ Envio: **um ZIP por dupla**, no ponto de coleta do **Sigaa ou do Office365** (ca
 | Sistema operacional usado | `README.md` (tópico 1) e `docs/arquitetura.md` | [x] |
 | Aplicações usadas na LAN | `README.md` (tópico 2) e `docs/arquitetura.md` → "Aplicações utilizadas" | [x] |
 | Como implementar a LAN | `docs/instalacao.md` e `scripts/` | [x] |
-| Como validar | `docs/validacao.md` e `tests/01` a `tests/05` | [x] |
+| Como validar | `docs/validacao.md` e `tests/01` a `tests/06` | [x] |
 | Limitações conhecidas | `docs/limitacoes.md` | [x] |
 | Lista de testes: conectividade, NAT e isolamento | `tests/01`, `tests/02`, `tests/03` e `docs/validacao.md` | [x] |
 | Onde conferir os leases do DHCP | `docs/instalacao.md` (seção 5), `tests/04-dhcp.md` (D) e `docs/validacao.md` | [x] |

@@ -73,6 +73,8 @@ Nenhuma distribuição pronta de firewall/roteador foi usada.
 
 **Saída da LAN (NAT).** O cliente `10.20.0.10` envia para `192.168.X.1` pela rota padrão `10.20.0.1`. O roteador recebe em `vtnet1` (`pass in on $lan`), encaminha (`ip.forwarding=1`) e, ao sair por `vtnet0`, a regra `nat on $wan from $lan_net -> ($wan)` troca a origem por `192.168.X.Y` e uma porta própria. A resposta casa com o estado criado e volta traduzida para `10.20.0.10`.
 
+**Ping para fora do segmento.** Um *echo request* do cliente para qualquer destino fora de `10.20.0.0/16` cai em `block in quick on $lan ... icmp-type echoreq` assim que entra em `vtnet1` e não é encaminhado. Ping para `10.20.0.1` é permitido.
+
 **Entrada pela WAN (isolamento).** Todo pacote que entra por `vtnet0` cai em `block in on $wan all`, inclusive vindo de um host que tenha rota para `10.20.0.0/16`. As exceções valem só para o **próprio roteador** (SSH, ping no IP WAN e respostas DHCP da WAN) e para o DNAT.
 
 **DNAT.** Um host WAN conecta em `192.168.X.Y:80`. A regra `rdr ... port 80 tag DNAT -> 10.20.0.10 port 8080` reescreve o destino e **marca** o pacote; o filtro só libera `10.20.0.10:8080` para pacotes com a marca (`tagged DNAT`). Uma conexão direta a `10.20.0.10:8080`, sem passar pela porta 80, não tem a marca e é bloqueada. A resposta do servidor sai pelo gateway `10.20.0.1`, e o estado desfaz a tradução (origem volta a ser `192.168.X.Y:80`).

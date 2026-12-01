@@ -25,6 +25,8 @@ done
 
 if [ "$WAN_IP" = "DHCP" ]; then
   WAN_RC="DHCP"
+  # WAN no Wi-Fi (wlan0): mantém o wpa_supplicant, senão a associação se perde.
+  case "$WAN_IF" in wlan*) WAN_RC="WPA DHCP";; esac
 else
   WAN_RC="inet $WAN_IP netmask $WAN_NETMASK"
 fi

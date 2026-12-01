@@ -25,6 +25,7 @@ check "PF ligado" sh -c "pfctl -si 2>/dev/null | grep -q 'Status: Enabled'"
 check "NAT na $WAN_IF" sh -c "pfctl -sn 2>/dev/null | grep -q '^nat on $WAN_IF'"
 check "DNAT :$DNAT_WAN_PORT -> $RESERVED_IP:$DNAT_LAN_PORT" sh -c "pfctl -sn 2>/dev/null | grep -q 'rdr on $WAN_IF.*-> $RESERVED_IP port $DNAT_LAN_PORT'"
 check "bloqueio de entrada na $WAN_IF" sh -c "pfctl -sr 2>/dev/null | grep -q '^block drop in on $WAN_IF all'"
+check "ping da LAN não sai do segmento" sh -c "pfctl -sr 2>/dev/null | grep -q '^block drop in quick on $LAN_IF inet proto icmp from $LAN_CIDR to ! $LAN_CIDR'"
 check "dnsmasq rodando" service dnsmasq status
 check "persistência: gateway_enable, pf_enable, dnsmasq_enable" sh -c \
   "[ \"\$(sysrc -n gateway_enable)\" = YES ] && [ \"\$(sysrc -n pf_enable)\" = YES ] && [ \"\$(sysrc -n dnsmasq_enable)\" = YES ]"

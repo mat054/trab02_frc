@@ -1,0 +1,9 @@
+$ sockstat -4 -l
+USER   COMMAND     PID FD PROTO LOCAL ADDRESS         FOREIGN ADDRESS      
+nobody dnsmasq    3405  4 udp4  *:67                  *:*                  
+root   sshd       2976  7 tcp4  *:22                  *:*                  
+ntpd   ntpd       2905 21 udp4  *:123                 *:*                  
+ntpd   ntpd       2905 23 udp4  192.168.181.101:123   *:*                  
+ntpd   ntpd       2905 24 udp4  10.20.0.1:123         *:*                  
+ntpd   ntpd       2905 27 udp4  127.0.0.1:123         *:*                  
+root   syslogd    2772  7 udp4  *:514                 *:*                  

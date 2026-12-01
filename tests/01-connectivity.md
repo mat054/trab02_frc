@@ -19,11 +19,14 @@ Valida a rede básica (Fase 1) sem alterar a configuração do roteador. Valores
 |---|---|
 | `ifconfig` / `ip a` | IP em `10.20.0.0/16`, máscara `255.255.0.0` |
 | `ping -c 3 10.20.0.1` | 3 respostas (gateway LAN alcançável) |
-| `ping -c 3 192.168.X.1` | respostas: o roteador encaminha (precisa do NAT, Teste 02) |
-| `traceroute 192.168.X.1` | 1º salto `10.20.0.1` |
+| `host www.unb.br` | resolve pelo DNS `192.168.X.1`: o roteador encaminha (precisa do NAT, Teste 02) |
+| `fetch -o /dev/null https://www.freebsd.org/` | download OK: TCP sai pela WAN |
+| `traceroute -P udp 192.168.X.1` | 1º salto `10.20.0.1` |
+
+Ping da LAN para fora do segmento é bloqueado de propósito (Teste 06); a saída é provada por UDP (DNS) e TCP.
 
 ## Falhas comuns
 
 - Sem rota `10.20.0.0/16`: a interface LAN não recebeu IP (`01-setup-network.sh`).
 - Gateway responde mas a WAN não: `ip.forwarding=0` ou NAT ausente.
-- ICMP bloqueado pela rede do laboratório: usar `nc -vz 192.168.X.1 53` ou `fetch` em vez de `ping`.
+- `ping` do roteador para `192.168.X.1` sem resposta: a rede do laboratório pode bloquear ICMP; usar `fetch` no roteador.

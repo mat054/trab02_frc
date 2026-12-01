@@ -37,8 +37,14 @@ pass in on $wan inet proto icmp from any to ($wan) icmp-type echoreq keep state
 # 4. Respostas do servidor DHCP da rede externa, caso a WAN use DHCP.
 pass in on $wan inet proto udp from any port 67 to any port 68
 
-# A LAN pode iniciar qualquer tráfego: para o roteador (DHCP, ping) e para
-# fora (sai pelo NAT). As respostas voltam pelo estado criado aqui.
+# Ping não sai do segmento: o roteador descarta "echo request" vindo da LAN
+# para qualquer destino fora de $lan_net (a WAN, a internet e o próprio IP WAN
+# do roteador). Ping dentro da LAN, inclusive para o roteador, continua.
+# "quick" encerra a avaliação aqui, antes do "pass in on $lan" abaixo.
+block in quick on $lan inet proto icmp from $lan_net to ! $lan_net icmp-type echoreq
+
+# Fora isso, a LAN pode iniciar qualquer tráfego: para o roteador (DHCP, ping)
+# e para fora (TCP/UDP saem pelo NAT). As respostas voltam pelo estado.
 pass in on $lan all keep state
 
 # O roteador pode enviar qualquer coisa; as respostas voltam pelo estado.

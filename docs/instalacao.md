@@ -125,7 +125,8 @@ Regras (o PF aplica a **última** regra que casa):
 | `pass in on $wan ... to 10.20.0.10 port 8080 tagged DNAT` | Libera só o que veio pela porta 80. Sem o `tagged`, um host WAN com rota para `10.20.0.0/16` alcançaria `10.20.0.10:8080` direto (falha encontrada no teste 03 e corrigida) |
 | `pass in on $wan ... to ($wan) port 22` / `icmp echoreq` | SSH e ping **no próprio roteador**, para administração; não alcançam a LAN |
 | `pass in on $wan udp port 67 -> 68` | Respostas DHCP, quando a WAN usa DHCP |
-| `pass in on $lan all` / `pass out all` | A LAN inicia o que quiser; as respostas voltam pelo estado |
+| `block in quick on $lan proto icmp from $lan_net to ! $lan_net icmp-type echoreq` | Ping da LAN não sai do segmento (exigência do enunciado); ping para o próprio roteador na LAN continua |
+| `pass in on $lan all` / `pass out all` | Fora o ping, a LAN inicia o que quiser; as respostas voltam pelo estado |
 
 **Por SSH:** a sessão aberta pode cair no instante em que o PF liga, porque ela não tem estado na tabela. `apply.sh` já trata disso; rodando o script sozinho:
 
