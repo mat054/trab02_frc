@@ -18,7 +18,7 @@ Este documento define **quem implementa cada parte**, **quais arquivos cada inte
 | **Final** (M4) | **Fase 4** — arquitetura e instalação de rede/PF ✅ | **Fase 4** — validação, evidências e limitações ✅ | 🟡 Em andamento — documentação escrita em 10/11 (README, arquitetura, instalação, validação, limitações, checklist; sintaxe validada); faltam a revisão cruzada, o ensaio no LDS e o ZIP final |
 | **Entrega** | Revisão cruzada, ensaio e ZIP | Revisão cruzada, ensaio e ZIP | ⬜ Pendente |
 
-**Última atualização:** 03/12/2026, sobre o estado do commit `216432a` (merge da `feature/rede-pf`). Nesta atualização foram marcados os três itens da Fase 2B que dependiam só de evidência já existente ou de leitura dos templates (renovação do DHCP; PF × DHCP na LAN; reserva × destino do DNAT). Também foi conferida, sem VM, a sintaxe dos scripts (`sh -n`) e do `dnsmasq.conf` renderizado (`dnsmasq --test`); o `pf.conf` não pôde ser checado fora do FreeBSD (`pfctl -nf` continua pendente no roteador). Anteriormente: 10/11/2026, a partir do commit `e8d8275` (Fase 2B de Luiza) e da verificação da VM roteadora de Mateus por SSH. Os ✅ e as caixas marcadas abaixo refletem o que está no repositório, não o que foi apenas combinado.
+**Última atualização:** 03/12/2026, sobre o estado do commit `216432a` (merge da `feature/rede-pf`). Nesta atualização foram marcados os três itens da Fase 2B que dependiam só de evidência já existente ou de leitura dos templates (renovação do DHCP; PF × DHCP na LAN; reserva × destino do DNAT). Também foi conferida, sem VM, a sintaxe dos scripts (`sh -n`) e do `dnsmasq.conf` renderizado (`dnsmasq --test`); o `pf.conf` não pôde ser checado fora do FreeBSD (`pfctl -nf` continua pendente no roteador). Também em 03/12: a equipe passou a ser um trio (Arthur Moreira entrou com revisão cruzada, a seção 9 de `docs/instalacao.md` — manutenção: bloquear, remover e alterar — e o roteiro `tests/06-persistencia.md`); `docs/limitacoes.md` ganhou o item sobre ajustes manuais; o checklist final do planejamento foi marcado com base nas evidências de 10/11. Os comandos da seção 9 ainda precisam ser ensaiados no roteador. Anteriormente: 10/11/2026, a partir do commit `e8d8275` (Fase 2B de Luiza) e da verificação da VM roteadora de Mateus por SSH. Os ✅ e as caixas marcadas abaixo refletem o que está no repositório, não o que foi apenas combinado.
 
 ## Pendências em aberto
 
@@ -196,6 +196,8 @@ Na **Fase 0**, os dois devem concordar e registrar em `config/lab.env.example`:
 | `scripts/03-setup-dhcp.sh` | **Luiza** | Mateus |
 | `tests/01-connectivity.md` a `tests/05-dnat.md` | **Luiza** | Mateus |
 | `tests/tcp-server.sh` e `tests/collect-evidence.sh` | **Luiza** | Mateus |
+| `tests/06-persistencia.md` | **Arthur** | Mateus e Luiza |
+| `docs/instalacao.md` (seção 9 — manutenção) | **Arthur** | Mateus e Luiza |
 | `docs/validacao.md`, `docs/limitacoes.md`, `docs/evidencias/` | **Luiza** | Mateus |
 | `config/lab.env.example` e `scripts/00-check-prerequisites.sh` | **Ambos** | Ambos |
 | `scripts/apply.sh`, `scripts/status.sh`, `scripts/rollback.sh` | **Ambos** | Ambos |
