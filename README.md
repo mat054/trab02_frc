@@ -58,7 +58,7 @@ Para desfazer: `sh scripts/rollback.sh --sim` (mantém a WAN, para não perder o
 | 03 | Isolamento de segmento | [tests/03-isolation.md](tests/03-isolation.md) | OK (após corrigir uma falha, ver `docs/validacao.md`) |
 | 04 | DHCP, reserva, leases e logs | [tests/04-dhcp.md](tests/04-dhcp.md) | OK |
 | 05 | DNAT TCP 80 → 8080 com netcat | [tests/05-dnat.md](tests/05-dnat.md) | OK |
-| 06 | Persistência após reinício | [docs/validacao.md](docs/validacao.md) | OK |
+| 06 | Persistência após reinício | [tests/06-persistencia.md](tests/06-persistencia.md) | OK |
 
 As evidências estão em [docs/evidencias/](docs/evidencias/).
 
@@ -68,7 +68,7 @@ As evidências estão em [docs/evidencias/](docs/evidencias/).
 config/   lab.env.example, pf.conf.template, dnsmasq.conf.template
 scripts/  00-check-prerequisites, 01-setup-network, 02-setup-firewall, 03-setup-dhcp,
           apply, status, rollback (POSIX sh, FreeBSD)
-tests/    roteiros 01-05, tcp-server.sh (servidor do DNAT), collect-evidence.sh
+tests/    roteiros 01-06, tcp-server.sh (servidor do DNAT), collect-evidence.sh
 docs/     arquitetura, instalacao, validacao, limitacoes, evidencias/
 entrega/  checklist.md e config-renderizada/ (pf.conf, dnsmasq.conf e rc.conf finais, sintaxe validada)
 ```

@@ -31,7 +31,7 @@ Roteiro completo para demonstrar os requisitos no LDS. Cada teste tem roteiro de
 | 3 | Isolamento do segmento (WAN → LAN bloqueado) | `tests/03-isolation.md` | ping/TCP do host WAN para a LAN falham, mesmo com rota; só TCP 80 (DNAT) entra; LAN → WAN continua saindo |
 | 4 | DHCP com máscara, gateway, DNS; reserva fixa; leases em log | `tests/04-dhcp.md` | cliente recebe config; `10.20.0.10` repetido; `dnsmasq.leases` e `dnsmasq.log` |
 | 5 | DNAT WAN:80 → LAN:8080 com netcat/telnet | `tests/05-dnat.md` | `nc 192.168.X.Y 80` do host WAN recebe resposta do servidor LAN |
-| 6 | Persistência | reiniciar roteador | `status.sh` igual ao anterior; repetir 4 e 5 |
+| 6 | Persistência | `tests/06-persistencia.md` | `status.sh` igual ao anterior; repetir 4 e 5 |
 
 ## Como conferir as leases do DHCP
 
