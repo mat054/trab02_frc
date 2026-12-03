@@ -1,6 +1,6 @@
 # Checklist de entrega
 
-Envio: **um ZIP por trio**, no ponto de coleta do **Sigaa ou do Office365** (canal a confirmar com o professor).
+Envio: **um ZIP por grupo**, no ponto de coleta do **Sigaa ou do Office365** (canal a confirmar com o professor).
 
 ## 1. Conteúdo obrigatório (30% da nota: documentação)
 
@@ -37,7 +37,7 @@ git archive --format=zip --prefix=trab02_frc/ -o entrega/trab02_frc.zip HEAD
 unzip -l entrega/trab02_frc.zip | less     # conferir o conteúdo
 ```
 
-O `git archive` leva só o que está no Git, então **não** entram `.git`, `config/lab.env` nem arquivos temporários. O `.gitattributes` deixa de fora os documentos internos do trio (`PLANEJAMENTO_TRABALHO_02_REDES.md`, `divisao_planejamento.md` e `docs/replicar-ambiente.md`). O ZIP gerado fica fora do Git (`.gitignore`).
+O `git archive` leva só o que está no Git, então **não** entram `.git`, `config/lab.env` nem arquivos temporários. O `.gitattributes` deixa de fora os documentos internos do grupo (`PLANEJAMENTO_TRABALHO_02_REDES.md`, `divisao_planejamento.md` e `docs/replicar-ambiente.md`). O ZIP gerado fica fora do Git (`.gitignore`).
 
 ## 4. Antes de enviar
 

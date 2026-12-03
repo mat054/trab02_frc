@@ -3,7 +3,7 @@
 Guia para repetir no UTM o que o Mateus rodou em 10/11/2026: Fases 0, 1, 2A e 3 (testes 01 a 05 e persistência após reinício).
 Evidências: `docs/evidencias/20261110-125035-teste01/`, `docs/evidencias/20261110-1421-fase2a/` e `docs/evidencias/20261110-162724-fase3-pos-reboot/`. Resultados resumidos em `docs/validacao.md`.
 
-> Documento interno do trio (ensaio). Não faz parte da documentação de entrega.
+> Documento interno do grupo (ensaio). Não faz parte da documentação de entrega.
 
 ## 0. Antes de começar
 
@@ -164,4 +164,4 @@ Na roteadora: `grep -E "DHCP(REQUEST|ACK|NAK)" /var/log/dnsmasq.log | tail` (ids
 - **DNAT com `tag`.** A primeira versão liberava `10.20.0.10:8080` para qualquer pacote vindo da WAN, e o teste 03 com rota mostrou acesso direto sem passar pela porta 80. Agora o `rdr` marca o pacote (`tag DNAT`) e só o marcado passa (`tagged DNAT`).
 - O teste integrado oficial roda no Mac do Mateus. Repetir em outro Mac serve como ensaio.
 - Em aberto com o professor: valor de X, se aceita VM no LDS e qual DNS usar.
-- Em aberto no trio: juntar `feature/rede-pf` na `main` e a linha `Co-Authored-By` no commit `e8d8275`.
+- Em aberto no grupo: juntar `feature/rede-pf` na `main` e a linha `Co-Authored-By` no commit `e8d8275`.

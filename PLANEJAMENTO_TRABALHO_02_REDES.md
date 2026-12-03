@@ -228,7 +228,7 @@ No DNAT, usar `netcat`/`telnet`, conforme o enunciado. O tráfego de retorno do 
 
 - **Aceitação de VM e limites de pontuação:** o enunciado não especifica se a demonstração poderá ser virtualizada; perguntar ao professor.
 - **Rede física do laboratório:** conhecer `X`, IP WAN atribuído e gateway real; confirmar como conectar duas NICs à topologia proposta.
-- **Ambiente de avaliação:** identificar se o trio levará computador próprio ou deverá reproduzir a configuração em máquina do laboratório.
+- **Ambiente de avaliação:** identificar se o grupo levará computador próprio ou deverá reproduzir a configuração em máquina do laboratório.
 - **Política de rede:** não ligar o DHCP à rede institucional; não publicar serviço além do necessário; obter autorização antes de alterar portas/firewall em redes compartilhadas.
 - **Isolamento:** implementar política explícita de firewall; NAT sozinho não prova isolamento completo.
 - **Portabilidade:** scripts POSIX shell não tornam as configurações portáveis para Linux; `pf` e caminhos de serviços exigem FreeBSD.
