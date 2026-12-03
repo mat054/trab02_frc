@@ -159,3 +159,86 @@ No host de teste da WAN: `nc -v 192.168.X.Y 80` (ou `telnet 192.168.X.Y 80`). Ro
 - **Firewall bloqueou a administração:** no console do equipamento (ou do UTM), `pfctl -d` desliga o PF; `cp /etc/pf.conf.bak.<data> /etc/pf.conf && pfctl -f /etc/pf.conf` volta à versão anterior.
 - **Desfazer tudo:** `sh scripts/rollback.sh --sim`.
 - **Voltar o `rc.conf` anterior:** `cp /etc/rc.conf.bak.<data> /etc/rc.conf` e reiniciar.
+
+## 9. Manutenção: bloquear, remover e alterar
+
+Procedimentos para mexer na LAN em funcionamento. Valores de exemplo: cliente `10.20.0.50`, interfaces `vtnet0` (WAN) e `vtnet1` (LAN). Os arquivos gerados (`/etc/pf.conf`, `/usr/local/etc/dnsmasq.conf`) são refeitos a partir dos templates quando `02-setup-firewall.sh` ou `03-setup-dhcp.sh` rodam de novo; **o que for feito à mão neles se perde**. Para mudanças permanentes, altere `config/lab.env` e rode o script correspondente (os dois validam a sintaxe antes de instalar e guardam backup).
+
+### 9.1 Ver quem está na LAN
+
+```sh
+cat /var/db/dnsmasq.leases          # <expira (epoch)> <MAC> <IP> <hostname> <client-id>
+arp -an | grep vtnet1               # hosts vistos na LAN agora
+pfctl -ss | grep 10.20.0.50         # conexões do cliente que passam pelo NAT
+```
+
+### 9.2 Bloquear um cliente (impedir que acesse a rede externa)
+
+1. Em `/etc/pf.conf`, **antes** da linha `pass in on $lan all keep state`, acrescentar:
+   ```
+   block drop in quick on $lan from 10.20.0.50
+   ```
+   O `quick` faz a regra valer na hora, sem esperar as regras seguintes.
+2. Validar e recarregar:
+   ```sh
+   pfctl -nf /etc/pf.conf && pfctl -f /etc/pf.conf
+   ```
+3. Derrubar as conexões que já estavam abertas (o PF só aplica a regra nova a conexões novas):
+   ```sh
+   pfctl -k 10.20.0.50
+   pfctl -ss | grep 10.20.0.50      # não deve listar nada
+   ```
+
+**Desbloquear:** apagar a linha, `pfctl -nf /etc/pf.conf && pfctl -f /etc/pf.conf`. Rodar `scripts/02-setup-firewall.sh` também remove o bloqueio, porque regera o arquivo a partir do template.
+
+### 9.3 Remover um cliente e uma concessão do DHCP
+
+```sh
+service dnsmasq stop
+# apagar, em /var/db/dnsmasq.leases, a linha do cliente (identificada pelo MAC ou IP)
+service dnsmasq start
+```
+
+Isso só libera o endereço: se o cliente voltar a pedir, receberá outro. Para que o dnsmasq **ignore** um MAC, acrescentar em `/usr/local/etc/dnsmasq.conf` a linha `dhcp-host=aa:bb:cc:dd:ee:ff,ignore` e rodar `service dnsmasq restart`. Combinar com o bloqueio do item 9.2 impede também que o cliente use um IP fixo.
+
+### 9.4 Trocar a reserva (MAC ou IP do cliente reservado)
+
+1. Em `config/lab.env`, ajustar `RESERVED_MAC`, `RESERVED_IP` e, se quiser, `RESERVED_NAME`. O IP deve ficar dentro da LAN e fora do pool `DHCP_START`–`DHCP_END`.
+2. Rodar os dois scripts, porque o destino do DNAT é o mesmo `RESERVED_IP`:
+   ```sh
+   sh scripts/03-setup-dhcp.sh
+   sh scripts/02-setup-firewall.sh
+   ```
+3. No cliente: `service dhclient restart vtnet0` e `ifconfig vtnet0` para conferir o IP novo. Se ele guardar o endereço antigo, remova a concessão (item 9.3).
+4. Conferir `pfctl -sn | grep rdr`: o `rdr` deve apontar para o IP novo.
+
+### 9.5 Trocar o pool, o tempo de concessão ou o DNS entregue
+
+Ajustar `DHCP_START`, `DHCP_END`, `DHCP_LEASE` ou `DNS_IP` em `config/lab.env` e rodar `sh scripts/03-setup-dhcp.sh`. Os clientes pegam os valores novos na próxima renovação (`service dhclient restart vtnet0`).
+
+### 9.6 Trocar a porta do DNAT
+
+Ajustar `DNAT_WAN_PORT` e/ou `DNAT_LAN_PORT` em `config/lab.env`, rodar `sh scripts/02-setup-firewall.sh` e, no cliente reservado, subir o servidor na porta nova: `sh tests/tcp-server.sh <DNAT_LAN_PORT>`. Conferir com `pfctl -sn | grep rdr`. Evitar `DNAT_WAN_PORT=22`, porque o SSH de administração do roteador já usa essa porta na WAN.
+
+### 9.7 Trocar o IP do roteador na LAN
+
+Ajustar `LAN_IP` em `config/lab.env` (e `LAN_CIDR`/`LAN_NETMASK`, se a rede mudar; pool e reserva precisam ficar dentro dela) e rodar `sh scripts/apply.sh`. Os clientes recebem o novo gateway por DHCP: `service dhclient restart vtnet0`.
+
+### 9.8 Trocar o IP de um cliente
+
+- **Pelo DHCP:** mudar a reserva (item 9.4) e renovar.
+- **Fixo, só para teste, no cliente:**
+  ```sh
+  pkill dhclient
+  ifconfig vtnet0 inet 10.20.0.60 netmask 255.255.0.0
+  route add default 10.20.0.1
+  ```
+  Para voltar ao DHCP: `service dhclient restart vtnet0`.
+
+### 9.9 Desligar e ligar o firewall
+
+```sh
+pfctl -d        # desliga o PF: sem NAT, sem isolamento e sem DNAT
+pfctl -e        # liga de novo, com as regras carregadas
+pfctl -si       # confere "Status: Enabled"
+```
