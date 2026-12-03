@@ -128,8 +128,8 @@ Na **Fase 0**, os dois devem concordar e registrar em `config/lab.env.example`:
 - [x] Validar concessão, renovação e reserva com o cliente LAN — concessão e reserva validadas no UTM; renovação registrada com três ids de transação distintos em `docs/evidencias/20261110-162724-fase3-pos-reboot/` (`teste04-cliente.log` e `dhcp-log.txt`).
 
 **Mateus — apoiar integração, sem assumir o DHCP:**
-- [ ] Verificar se a política PF permite tráfego DHCP **na interface LAN**, mantendo-o bloqueado na WAN.
-- [ ] Revisar se a reserva/IP de Luiza coincide com o destino DNAT definido em `pf.conf.template`.
+- [x] Verificar se a política PF permite tráfego DHCP **na interface LAN**, mantendo-o bloqueado na WAN — conferido em `pf.conf.template`: `pass in on $lan all keep state` libera o DHCP na LAN; na WAN vale `block in on $wan all`, e só passa a resposta do servidor externo (UDP 67 → 68). Conferência pela leitura da regra; o comportamento no PF ativo está nas evidências de 10/11.
+- [x] Revisar se a reserva/IP de Luiza coincide com o destino DNAT definido em `pf.conf.template` — coincide: `dhcp-host` reserva `RESERVED_IP` (`10.20.0.10`) e o `rdr` do PF usa o mesmo `RESERVED_IP` como destino (`$srv`).
 
 **Fase concluída quando:** o cliente recebe IP/máscara/gateway/DNS automaticamente; o cliente reservado recebe o IP fixo por DHCP; *leases* e logs são consultáveis.
 
