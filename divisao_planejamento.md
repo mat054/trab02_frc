@@ -125,7 +125,7 @@ Na **Fase 0**, os dois devem concordar e registrar em `config/lab.env.example`:
 - [x] Reservar `10.20.0.10` para o **MAC** do cliente que receberá o tráfego DNAT.
 - [x] Configurar arquivo de *leases* e logs de DHCP; documentar como consultá-los.
 - [x] Criar `scripts/03-setup-dhcp.sh` e `tests/04-dhcp.md`.
-- [ ] Validar concessão, renovação e reserva com o cliente LAN — concessão e reserva validadas no UTM; falta a evidência da renovação.
+- [x] Validar concessão, renovação e reserva com o cliente LAN — concessão e reserva validadas no UTM; renovação registrada com três ids de transação distintos em `docs/evidencias/20261110-162724-fase3-pos-reboot/` (`teste04-cliente.log` e `dhcp-log.txt`).
 
 **Mateus — apoiar integração, sem assumir o DHCP:**
 - [ ] Verificar se a política PF permite tráfego DHCP **na interface LAN**, mantendo-o bloqueado na WAN.
