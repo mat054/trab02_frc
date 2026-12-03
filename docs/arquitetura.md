@@ -19,7 +19,7 @@ No laboratório (LDS) a WAN é a rede de acesso `192.168.X.0/24`. Em desenvolvim
 | Item | Valor |
 |---|---|
 | Hostname | `freebsd-router` |
-| SO | FreeBSD 15.1-RELEASE, arm64, kernel GENERIC (instalação padrão) |
+| SO | FreeBSD 15.1-RELEASE, kernel GENERIC (instalação padrão); arm64 no desenvolvimento (Mac Apple Silicon). Scripts e configurações não dependem da arquitetura |
 | Hipervisor (dev) | UTM 5.0.8 (QEMU 10.0, máquina `virt`), interfaces `virtio-net` (`vtnet*`) |
 | Encaminhamento IPv4 | `gateway_enable="YES"` → `net.inet.ip.forwarding=1` |
 | Serviços no boot | `pf_enable="YES"`, `dnsmasq_enable="YES"` |

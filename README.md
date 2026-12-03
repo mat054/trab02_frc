@@ -24,7 +24,7 @@ Roteador FreeBSD com a WAN na rede de acesso `192.168.X.0/24` (gateway `192.168.
 
 | Tópico | Resposta curta | Detalhes |
 |---|---|---|
-| **1. Sistema operacional** | **FreeBSD 15.1-RELEASE**, arm64 (kernel GENERIC), instalação padrão, sem distribuição de firewall pronta. Em desenvolvimento roda em VM no UTM (QEMU) num Mac Apple Silicon | [docs/arquitetura.md](docs/arquitetura.md) |
+| **1. Sistema operacional** | **FreeBSD 15.1-RELEASE**, kernel GENERIC, instalação padrão (arm64 no desenvolvimento; scripts e configurações não dependem da arquitetura), sem distribuição de firewall pronta. Em desenvolvimento roda em VM no UTM (QEMU) num Mac Apple Silicon | [docs/arquitetura.md](docs/arquitetura.md) |
 | **2. Aplicações** | **PF** (base do FreeBSD): NAT, firewall e DNAT · **dnsmasq** (pacote): só DHCP, com o DNS desligado · **sysctl/rc.conf**: roteamento IPv4 · **netcat**: servidor e cliente TCP do teste de DNAT · **tcpdump** e **pfctl**: inspeção · **doas**: root na VM de desenvolvimento | [docs/arquitetura.md](docs/arquitetura.md#aplicações-utilizadas) |
 | **3. Como implementar a LAN** | Preencher `config/lab.env` e rodar `sh scripts/apply.sh` como root | [docs/instalacao.md](docs/instalacao.md) |
 | **4. Como validar** | `sh scripts/status.sh` e os roteiros `tests/01` a `tests/05` (conectividade, NAT, isolamento, DHCP e DNAT) | [docs/validacao.md](docs/validacao.md) |
