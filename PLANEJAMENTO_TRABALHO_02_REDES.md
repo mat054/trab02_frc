@@ -239,16 +239,16 @@ No DNAT, usar `netcat`/`telnet`, conforme o enunciado. O tráfego de retorno do 
 
 ## 9. Checklist final de aceite
 
-- [ ] VM FreeBSD e interfaces documentadas.
-- [ ] WAN e LAN `/16` corretas; rota padrão e encaminhamento IPv4 funcionando.
-- [ ] NAT comprovado por observação e não apenas `ping`.
-- [ ] Política de isolamento testada com tentativa negativa.
-- [ ] DHCP fornece IP/máscara/gateway/DNS adequados.
-- [ ] Reserva DHCP e arquivos/logs de *leases* conferidos.
-- [ ] DNAT WAN TCP 80 → LAN TCP 8080 demonstrado com `netcat`/`telnet` de outro host na WAN.
-- [ ] Serviços persistem após reiniciar a VM.
-- [ ] Scripts validados, seguros para repetição ou com limitações explicitadas; backups e reversão documentados.
-- [ ] Documentação cobre SO, aplicações, implantação, validação e limitações, e inclui a lista de testes (conectividade, NAT e isolamento).
+- [x] VM FreeBSD e interfaces documentadas.
+- [x] WAN e LAN `/16` corretas; rota padrão e encaminhamento IPv4 funcionando.
+- [x] NAT comprovado por observação e não apenas `ping`.
+- [x] Política de isolamento testada com tentativa negativa.
+- [x] DHCP fornece IP/máscara/gateway/DNS adequados.
+- [x] Reserva DHCP e arquivos/logs de *leases* conferidos.
+- [x] DNAT WAN TCP 80 → LAN TCP 8080 demonstrado com `netcat`/`telnet` de outro host na WAN.
+- [x] Serviços persistem após reiniciar a VM.
+- [x] Scripts validados, seguros para repetição ou com limitações explicitadas; backups e reversão documentados.
+- [x] Documentação cobre SO, aplicações, implantação, validação e limitações, e inclui a lista de testes (conectividade, NAT e isolamento).
 - [ ] Todos os arquivos de configuração passam na verificação de sintaxe e o ZIP inclui as cópias renderizadas.
 - [ ] ZIP montado e enviado no Sigaa ou Office365, e os três conseguem realizar a apresentação prática.
 
