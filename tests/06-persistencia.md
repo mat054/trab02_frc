@@ -1,4 +1,4 @@
-# Teste 06 — Persistência após reinício
+# Teste 06 - Persistência após reinício
 
 Rede, encaminhamento, PF (NAT, isolamento e DNAT) e DHCP voltam sozinhos depois de reiniciar o roteador e o cliente, **sem nenhum comando manual**.
 

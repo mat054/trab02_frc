@@ -61,7 +61,7 @@ sh scripts/rollback.sh --sim # desfaz (mantém a WAN, os pacotes e os backups)
 
 As seções 4 a 6 detalham cada etapa, para quem quiser rodar os scripts um a um.
 
-## 4. Rede e roteamento — `scripts/01-setup-network.sh`
+## 4. Rede e roteamento - `scripts/01-setup-network.sh`
 
 1. Valida `lab.env` (sem valores de exemplo `X`/`Y`) e confere se as duas interfaces existem.
 2. Faz backup de `/etc/rc.conf` (`/etc/rc.conf.bak.<data>`) e grava com `sysrc`:
@@ -83,7 +83,7 @@ default         192.168.64.1  UGS  vtnet0
 net.inet.ip.forwarding: 1
 ```
 
-## 5. DHCP — `scripts/03-setup-dhcp.sh`
+## 5. DHCP - `scripts/03-setup-dhcp.sh`
 
 1. Valida `lab.env` e a interface LAN.
 2. Instala o `pkg` (se o sistema for novo) e o pacote `dnsmasq`.
@@ -111,7 +111,7 @@ date -r <epoch>                # converte a expiração
 grep -E 'DHCP(DISCOVER|OFFER|REQUEST|ACK|NAK)' /var/log/dnsmasq.log | tail
 ```
 
-## 6. Firewall — `scripts/02-setup-firewall.sh`
+## 6. Firewall - `scripts/02-setup-firewall.sh`
 
 O script renderiza `config/pf.conf.template` com os valores de `lab.env`, carrega o módulo `pf`, valida com `pfctl -nf` **antes** de instalar, faz backup de `/etc/pf.conf`, grava `pf_enable="YES"` e liga o PF. A cópia renderizada fica em `entrega/config-renderizada/pf.conf`.
 

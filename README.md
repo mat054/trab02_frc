@@ -1,4 +1,4 @@
-<h1 align="center">Trabalho 02 — Camada de Rede: NAT + DHCP + DNAT</h1>
+<h1 align="center">Trabalho 02 - Camada de Rede: NAT + DHCP + DNAT</h1>
 
 <p align="center">
   Roteador FreeBSD com NAT, isolamento da LAN, DHCP com reserva por MAC<br>

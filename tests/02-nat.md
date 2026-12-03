@@ -1,4 +1,4 @@
-# Teste 02 — NAT (tradução de endereços)
+# Teste 02 - NAT (tradução de endereços)
 
 Prova que o tráfego da LAN sai pela WAN com o IP do roteador.
 

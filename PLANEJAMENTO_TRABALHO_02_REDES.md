@@ -1,4 +1,4 @@
-# Planejamento — Trabalho 02: NAT + DHCP + DNAT
+# Planejamento - Trabalho 02: NAT + DHCP + DNAT
 
 **Disciplina:** Fundamentos de Redes de Computadores  
 **Plataforma proposta:** FreeBSD em VM UTM (desenvolvimento no VS Code do macOS)  
@@ -44,7 +44,7 @@ Gateway existente: 192.168.X.1
           |
    WAN (ex.: 192.168.X.Y)
    +---------------------------+
-   | VM FreeBSD — roteador     |
+   | VM FreeBSD - roteador     |
    | Encaminhamento IPv4       |
    | PF: NAT + firewall + DNAT |
    | dnsmasq: DHCP             |
@@ -132,7 +132,7 @@ trabalho-02-redes/
 
 ## 5. Fases e entregáveis
 
-### Fase 0 — Acordo e ambiente (conjunta)
+### Fase 0 - Acordo e ambiente (conjunta)
 
 1. Ler o enunciado e confirmar com o professor critérios de VM, laboratório, acesso WAN e forma de demonstração, além do valor de `X`, do DNS a usar, do canal de submissão (Sigaa ou Office365) e de quando e onde a documentação será validada (LDS).
 2. Criar o repositório Git e o `lab.env.example`; registrar FreeBSD e arquitetura.
@@ -141,7 +141,7 @@ trabalho-02-redes/
 
 **Aceite:** ambas as pessoas compreendem a topologia, conseguem acessar a VM e conhecem as variáveis do projeto.
 
-### Fase 1 — Rede básica e roteamento (Pessoa A)
+### Fase 1 - Rede básica e roteamento (Pessoa A)
 
 1. Identificar interfaces físicas/virtuais e configurar WAN e LAN sem sobreposição.
 2. Definir rota padrão `192.168.X.1` **no laboratório**, ou gateway equivalente **na rede virtual**.
@@ -150,7 +150,7 @@ trabalho-02-redes/
 
 **Aceite:** interfaces e rotas comprovadas; `net.inet.ip.forwarding=1`.
 
-### Fase 2A — NAT, política de isolamento e DNAT (Pessoa A)
+### Fase 2A - NAT, política de isolamento e DNAT (Pessoa A)
 
 1. Criar `pf.conf.template` com NAT de saída da LAN para a WAN.
 2. Estabelecer política de filtragem com retorno de conexões legítimas e bloqueio de acesso indevido WAN → LAN.
@@ -160,7 +160,7 @@ trabalho-02-redes/
 
 **Aceite:** NAT observável na WAN; acesso inesperado de fora bloqueado; DNAT definido e apto a teste.
 
-### Fase 2B — DHCP e reserva (Pessoa B)
+### Fase 2B - DHCP e reserva (Pessoa B)
 
 1. Instalar/configurar dnsmasq para escutar apenas na interface LAN.
 2. Definir pool dinâmico, máscara `/16`, gateway `10.20.0.1` e DNS permitido pelo enunciado.
@@ -170,7 +170,7 @@ trabalho-02-redes/
 
 **Aceite:** cliente recebe configuração automática e o dispositivo reservado mantém o IP após renovar.
 
-### Fase 3 — Testes integrados (conjunta)
+### Fase 3 - Testes integrados (conjunta)
 
 | Teste | Onde executar | Evidência |
 |---|---|---|
@@ -185,7 +185,7 @@ trabalho-02-redes/
 
 No DNAT, usar `netcat`/`telnet`, conforme o enunciado. O tráfego de retorno do servidor precisa passar pelo roteador. Diferenciar **testes negativos de firewall** de **testes de tradução NAT**: um não comprova automaticamente o outro.
 
-### Fase 4 — Documentação, ensaio e entrega (conjunta)
+### Fase 4 - Documentação, ensaio e entrega (conjunta)
 
 1. Revisar README, arquitetura, instalação e limitações com os comandos realmente validados.
 2. Documentar cada teste: objetivo, ambiente, comando, resultado esperado, resultado observado e evidência.
@@ -197,7 +197,7 @@ No DNAT, usar `netcat`/`telnet`, conforme o enunciado. O tráfego de retorno do 
 
 ## 6. Organização do trabalho paralelo
 
-| Área | Pessoa A — infraestrutura e PF | Pessoa B — DHCP e validação |
+| Área | Pessoa A - infraestrutura e PF | Pessoa B - DHCP e validação |
 |---|---|---|
 | Topologia/VM | Responsável | Revisão e criação do cliente de teste |
 | WAN, LAN e IPv4 forwarding | Responsável | Testes de conectividade |

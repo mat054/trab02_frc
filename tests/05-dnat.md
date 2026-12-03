@@ -1,4 +1,4 @@
-# Teste 05 — DNAT TCP 80 (WAN) → 10.20.0.10:8080 (LAN)
+# Teste 05 - DNAT TCP 80 (WAN) → 10.20.0.10:8080 (LAN)
 
 Conexão feita de **outro host na WAN** à porta 80 do roteador chega ao servidor TCP do cliente reservado na porta 8080.
 

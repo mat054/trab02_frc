@@ -1,4 +1,4 @@
-# Teste 03 — Isolamento do segmento
+# Teste 03 - Isolamento do segmento
 
 Hosts da WAN não alcançam a LAN diretamente: o firewall bloqueia todo tráfego iniciado de fora (WAN → LAN), e só a exceção do DNAT (TCP 80) entra. No sentido contrário não há bloqueio: tráfego iniciado pela LAN, inclusive ping, sai pelo NAT, como pede o teste de conectividade do enunciado.
 

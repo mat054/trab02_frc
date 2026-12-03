@@ -1,4 +1,4 @@
-# Teste 04 — DHCP e reserva
+# Teste 04 - DHCP e reserva
 
 Cliente recebe IP, máscara `/16`, gateway `10.20.0.1` e DNS automaticamente; o cliente reservado recebe sempre `10.20.0.10`.
 

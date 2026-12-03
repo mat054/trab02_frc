@@ -1,4 +1,4 @@
-# Teste 01 — Conectividade
+# Teste 01 - Conectividade
 
 Valida a rede básica (Fase 1) sem alterar a configuração do roteador. Valores em `config/lab.env`.
 
