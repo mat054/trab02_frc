@@ -1,6 +1,6 @@
 # Checklist de entrega
 
-Envio: **um ZIP por dupla**, no ponto de coleta do **Sigaa ou do Office365** (canal a confirmar com o professor).
+Envio: **um ZIP por trio**, no ponto de coleta do **Sigaa ou do Office365** (canal a confirmar com o professor).
 
 ## 1. Conteúdo obrigatório (30% da nota: documentação)
 
@@ -37,12 +37,12 @@ git archive --format=zip --prefix=trab02_frc/ -o entrega/trab02_frc.zip HEAD
 unzip -l entrega/trab02_frc.zip | less     # conferir o conteúdo
 ```
 
-O `git archive` leva só o que está no Git, então **não** entram `.git`, `config/lab.env` nem arquivos temporários. O `.gitattributes` deixa de fora os documentos internos da dupla (`PLANEJAMENTO_TRABALHO_02_REDES.md`, `divisao_planejamento.md` e `docs/replicar-ambiente.md`). O ZIP gerado fica fora do Git (`.gitignore`).
+O `git archive` leva só o que está no Git, então **não** entram `.git`, `config/lab.env` nem arquivos temporários. O `.gitattributes` deixa de fora os documentos internos do trio (`PLANEJAMENTO_TRABALHO_02_REDES.md`, `divisao_planejamento.md` e `docs/replicar-ambiente.md`). O ZIP gerado fica fora do Git (`.gitignore`).
 
 ## 4. Antes de enviar
 
 - [ ] Professor confirmou: valor de `X`, se aceita o roteador em VM no LDS, DNS a usar e canal de entrega.
 - [ ] `lab.env` do laboratório preenchido e `apply.sh` + `status.sh` ensaiados na rede do LDS (WAN em *Bridged*).
-- [ ] Bateria de testes repetida com as duas pessoas presentes; as duas sabem demonstrar NAT, DHCP e DNAT.
+- [ ] Bateria de testes repetida com as três pessoas presentes; as três sabem demonstrar NAT, DHCP e DNAT.
 - [ ] Sintaxe validada (seção 2) e ZIP conferido (seção 3).
 - [ ] ZIP enviado no Sigaa ou no Office365.

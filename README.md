@@ -1,7 +1,7 @@
 # Trabalho 02 — Camada de Rede: NAT + DHCP + DNAT
 
 **Disciplina:** Fundamentos de Redes de Computadores (UnB Gama) · **Professor:** Tiago Alves
-**Dupla:** Mateus Castro e Luiza Maluf
+**Trio:** Mateus Castro, Luiza Maluf e Arthur Moreira
 
 Roteador FreeBSD com a WAN na rede de acesso `192.168.X.0/24` (gateway `192.168.X.1`) e uma LAN privada `10.20.0.0/16`. Ele faz NAT de saída, isola a LAN de acessos vindos de fora, distribui endereços por DHCP com reserva por MAC e redireciona a porta TCP 80 da WAN para a porta TCP 8080 de um cliente da LAN (DNAT).
 

@@ -3,18 +3,18 @@
 **Projeto:** Trabalho 02 — Fundamentos de Redes de Computadores (NAT + DHCP + DNAT)  
 **Documento-base:** [PLANEJAMENTO_TRABALHO_02_REDES.md](./PLANEJAMENTO_TRABALHO_02_REDES.md)
 
-O desenvolvimento será dividido entre duas pessoas, alternando períodos de trabalho paralelo com etapas de integração. Mateus ficará concentrado principalmente na infraestrutura de rede e no PF (roteamento, NAT, isolamento e DNAT), enquanto Luiza cuidará do DHCP com reserva de IP, dos clientes e da validação. As etapas iniciais, a integração dos serviços e a validação final serão realizadas em conjunto para evitar incompatibilidades entre os componentes.
+O trabalho é feito em trio (Mateus Castro, Luiza Maluf e Arthur Moreira). O desenvolvimento das duas frentes técnicas será dividido entre Mateus e Luiza, alternando períodos de trabalho paralelo com etapas de integração. Mateus ficará concentrado principalmente na infraestrutura de rede e no PF (roteamento, NAT, isolamento e DNAT), enquanto Luiza cuidará do DHCP com reserva de IP, dos clientes e da validação. As etapas iniciais, a integração dos serviços e a validação final serão realizadas em conjunto para evitar incompatibilidades entre os componentes.
 
 Este documento define **quem implementa cada parte**, **quais arquivos cada integrante entrega**, **quando as atividades podem ocorrer em paralelo** e **como integrar os resultados**. Ele complementa o planejamento principal e não substitui os requisitos nem os critérios de aceite definidos nele.
 
-> **Convenção:** **Mateus = infraestrutura, roteamento e PF**; **Luiza = DHCP, clientes e validação**. As fases usam a mesma numeração da [seção 5 do planejamento](./PLANEJAMENTO_TRABALHO_02_REDES.md#5-fases-e-entregáveis), e os marcos M0–M4 correspondem à [seção 7](./PLANEJAMENTO_TRABALHO_02_REDES.md#7-cronograma-por-marcos-sem-prazo-fixo).
+> **Convenção:** **Mateus = infraestrutura, roteamento e PF**; **Luiza = DHCP, clientes e validação**; **Arthur = revisão cruzada, procedimentos de manutenção (`docs/instalacao.md`, seção 9) e teste 06 de persistência**. As fases usam a mesma numeração da [seção 5 do planejamento](./PLANEJAMENTO_TRABALHO_02_REDES.md#5-fases-e-entregáveis), e os marcos M0–M4 correspondem à [seção 7](./PLANEJAMENTO_TRABALHO_02_REDES.md#7-cronograma-por-marcos-sem-prazo-fixo).
 
 | Momento | Mateus | Luiza | Situação |
 |---|---|---|---|
 | **Base** (M0) | **Fase 0** — VM roteadora ✅, interfaces ✅ e topologia inicial ✅ | **Fase 0** — VM cliente na LAN ✅, host WAN de teste ✅ e MAC do cliente reservado ✅ | 🟡 Em andamento — partes individuais concluídas; faltam a confirmação com o professor e a revisão conjunta do contrato; teste integrado no Mac de Mateus |
 | **Rede básica** (M1) | **Fase 1** — WAN, LAN `/16`, rota padrão e `ip.forwarding` | **Fase 1** — validar a rede sem alterar a configuração de Mateus; `tests/01-connectivity.md` ✅ | ✅ Concluída em 10/11 — `01-setup-network.sh` aplicado e persistente após reinício; teste 01 OK no roteador e no cliente (VM cliente clonada no Mac de Mateus) |
 | **Paralelo 1** (M2) | **Fase 2A** ✅ — NAT, isolamento e DNAT no PF; apoio à integração do DHCP ✅ | **Fase 2B** ✅ — DHCP, reserva, *leases* e logs; roteiros de teste e servidor TCP ✅ | ✅ Concluída em 10/11 — PF ativo e persistente no roteador de Mateus; DHCP de Luiza rodando no mesmo roteador; renovação do DHCP evidenciada e apoio de Mateus à integração conferido (PF × DHCP na LAN; reserva = destino do DNAT) |
-| **Integração 1** (M3) | **Fase 3** — testes integrados | **Fase 3** — testes integrados | 🟡 Quase concluída — em 10/11, no Mac de Mateus, testes 01 a 05 e persistência após reinício OK (o 03 com rota revelou uma falha no PF, corrigida com `tag DNAT`); `apply.sh`/`status.sh`/`rollback.sh` prontos; falta a bateria com as duas pessoas presentes |
+| **Integração 1** (M3) | **Fase 3** — testes integrados | **Fase 3** — testes integrados | 🟡 Quase concluída — em 10/11, no Mac de Mateus, testes 01 a 05 e persistência após reinício OK (o 03 com rota revelou uma falha no PF, corrigida com `tag DNAT`); `apply.sh`/`status.sh`/`rollback.sh` prontos; falta a bateria com as três pessoas presentes |
 | **Final** (M4) | **Fase 4** — arquitetura e instalação de rede/PF ✅ | **Fase 4** — validação, evidências e limitações ✅ | 🟡 Em andamento — documentação escrita em 10/11 (README, arquitetura, instalação, validação, limitações, checklist; sintaxe validada); faltam a revisão cruzada, o ensaio no LDS e o ZIP final |
 | **Entrega** | Revisão cruzada, ensaio e ZIP | Revisão cruzada, ensaio e ZIP | ⬜ Pendente |
 
@@ -27,7 +27,7 @@ Este documento define **quem implementa cada parte**, **quais arquivos cada inte
 - ~~**Evidência de renovação do DHCP**~~ **Resolvido em 10/11:** três renovações registradas com ids de transação distintos em `docs/evidencias/20261110-162724-fase3-pos-reboot/` (`teste04-cliente.log` e `dhcp-log.txt`).
 - **LAN de desenvolvimento:** o link QEMU em loopback comporta um único cliente e exige ligar o roteador antes do cliente, enquanto o plano prevê um cliente comum e um reservado. Decidir se basta demonstrar com um cliente (ambos). **Decidido em 10/11:** o teste integrado roda no Mac de Mateus; falta levar para lá uma VM cliente (exportada por Luiza ou nova, com a ponta `connect` e o MAC `52:54:00:4c:41:10`).
 - **Confirmar com o professor:** FreeBSD em VM, valor de `X`, DNS a usar, canal de submissão e ambiente de validação da documentação no LDS (ambos).
-- **Branches:** Luiza commitou direto na `main`. Decidir se a dupla mantém as branches `feature/*` ou assume a `main` (ambos).
+- **Branches:** Luiza commitou direto na `main`. Decidir se o trio mantém as branches `feature/*` ou assume a `main` (ambos).
 
 ## 1. Responsabilidade principal de cada integrante
 
@@ -75,7 +75,7 @@ Na **Fase 0**, os dois devem concordar e registrar em `config/lab.env.example`:
 - [ ] Criar/revisar `config/lab.env.example` e os valores compartilhados listados na seção 2 — preenchido por Luiza; falta Mateus revisar.
 - [ ] Confirmar repositório, branches e acesso às VMs.
 
-**Fase concluída quando:** topologia, interfaces, IPs, cliente reservado e estratégia de teste WAN estão definidos. **Só então a dupla separa o desenvolvimento.**
+**Fase concluída quando:** topologia, interfaces, IPs, cliente reservado e estratégia de teste WAN estão definidos. **Só então o trio separa o desenvolvimento.**
 
 ### Fase 1 / M1 — Rede básica e roteamento
 
@@ -150,7 +150,7 @@ Na **Fase 0**, os dois devem concordar e registrar em `config/lab.env.example`:
 
 **Ambos — executar:**
 - [x] Ajustar `scripts/apply.sh`, `scripts/status.sh` e `scripts/rollback.sh` para instalação, diagnóstico e reversão (10/11; `rollback.sh --sim` + `apply.sh` testados no roteador).
-- [ ] Rodar a bateria de testes completa, com as duas pessoas presentes.
+- [ ] Rodar a bateria de testes completa, com as três pessoas presentes.
 - [x] Registrar **resultado real** e evidência de cada teste em `docs/validacao.md` e `docs/evidencias/` (Luiza organiza, Mateus revisa). Preenchido em 10/11 por Mateus; falta a revisão de Luiza.
 - [x] Corrigir problemas de integração antes de considerar a fase encerrada (acesso direto a `10.20.0.10:8080` corrigido com `tag DNAT`).
 
@@ -175,7 +175,7 @@ Na **Fase 0**, os dois devem concordar e registrar em `config/lab.env.example`:
 - [ ] Reproduzir a configuração e fazer **ensaio da demonstração**; cada um deve conseguir explicar todos os serviços.
 - [ ] Preparar o **ZIP** com scripts, templates, documentação e evidências, sem credenciais, `.git` ou arquivos temporários (comando pronto em `entrega/checklist.md`; `.gitattributes` exclui os documentos internos).
 
-**Fase concluída quando:** outra pessoa consegue seguir a documentação para montar o ambiente compatível, e a dupla consegue comprovar os requisitos presencialmente.
+**Fase concluída quando:** outra pessoa consegue seguir a documentação para montar o ambiente compatível, e o trio consegue comprovar os requisitos presencialmente.
 
 ## Independência das fases paralelas
 

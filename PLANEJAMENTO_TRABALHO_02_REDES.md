@@ -2,7 +2,7 @@
 
 **Disciplina:** Fundamentos de Redes de Computadores  
 **Plataforma proposta:** FreeBSD em VM UTM (desenvolvimento no VS Code do macOS)  
-**Equipe:** 2 integrantes  
+**Equipe:** 3 integrantes (Mateus Castro, Luiza Maluf e Arthur Moreira)  
 **Objetivo:** configurar um roteador com WAN na rede do laboratório `192.168.X.0/24` (gateway `192.168.X.1`) e LAN privada `/16`, com NAT, DHCP, reserva de IP e DNAT TCP `80 -> 8080`; entregar scripts, documentação e evidências reproduzíveis.
 
 > **Origem dos requisitos:** enunciado `trabalho_02_v5.pdf`, pp. 1–3. As escolhas por FreeBSD, PF, dnsmasq, organização do repositório e endereços ilustrativos abaixo são decisões de projeto, não imposições do enunciado.
@@ -228,7 +228,7 @@ No DNAT, usar `netcat`/`telnet`, conforme o enunciado. O tráfego de retorno do 
 
 - **Aceitação de VM e limites de pontuação:** o enunciado não especifica se a demonstração poderá ser virtualizada; perguntar ao professor.
 - **Rede física do laboratório:** conhecer `X`, IP WAN atribuído e gateway real; confirmar como conectar duas NICs à topologia proposta.
-- **Ambiente de avaliação:** identificar se a dupla levará computador próprio ou deverá reproduzir a configuração em máquina do laboratório.
+- **Ambiente de avaliação:** identificar se o trio levará computador próprio ou deverá reproduzir a configuração em máquina do laboratório.
 - **Política de rede:** não ligar o DHCP à rede institucional; não publicar serviço além do necessário; obter autorização antes de alterar portas/firewall em redes compartilhadas.
 - **Isolamento:** implementar política explícita de firewall; NAT sozinho não prova isolamento completo.
 - **Portabilidade:** scripts POSIX shell não tornam as configurações portáveis para Linux; `pf` e caminhos de serviços exigem FreeBSD.
@@ -250,7 +250,7 @@ No DNAT, usar `netcat`/`telnet`, conforme o enunciado. O tráfego de retorno do 
 - [ ] Scripts validados, seguros para repetição ou com limitações explicitadas; backups e reversão documentados.
 - [ ] Documentação cobre SO, aplicações, implantação, validação e limitações, e inclui a lista de testes (conectividade, NAT e isolamento).
 - [ ] Todos os arquivos de configuração passam na verificação de sintaxe e o ZIP inclui as cópias renderizadas.
-- [ ] ZIP montado e enviado no Sigaa ou Office365, e ambos conseguem realizar a apresentação prática.
+- [ ] ZIP montado e enviado no Sigaa ou Office365, e os três conseguem realizar a apresentação prática.
 
 ## Referências técnicas sugeridas
 
