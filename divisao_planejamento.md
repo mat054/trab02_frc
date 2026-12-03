@@ -18,7 +18,7 @@ Este documento define **quem implementa cada parte**, **quais arquivos cada inte
 | **Final** (M4) | **Fase 4** — arquitetura e instalação de rede/PF ✅ | **Fase 4** — validação, evidências e limitações ✅ | 🟡 Em andamento — documentação escrita em 10/11 (README, arquitetura, instalação, validação, limitações, checklist; sintaxe validada); faltam a revisão cruzada, o ensaio no LDS e o ZIP final |
 | **Entrega** | Revisão cruzada, ensaio e ZIP | Revisão cruzada, ensaio e ZIP | ⬜ Pendente |
 
-**Última atualização:** 10/11/2026, a partir do commit `e8d8275` (Fase 2B de Luiza) e da verificação da VM roteadora de Mateus por SSH. Os ✅ e as caixas marcadas abaixo refletem o que está no repositório, não o que foi apenas combinado.
+**Última atualização:** 03/12/2026, sobre o estado do commit `216432a` (merge da `feature/rede-pf`). Nesta atualização foram marcados os três itens da Fase 2B que dependiam só de evidência já existente ou de leitura dos templates (renovação do DHCP; PF × DHCP na LAN; reserva × destino do DNAT). Também foi conferida, sem VM, a sintaxe dos scripts (`sh -n`) e do `dnsmasq.conf` renderizado (`dnsmasq --test`); o `pf.conf` não pôde ser checado fora do FreeBSD (`pfctl -nf` continua pendente no roteador). Anteriormente: 10/11/2026, a partir do commit `e8d8275` (Fase 2B de Luiza) e da verificação da VM roteadora de Mateus por SSH. Os ✅ e as caixas marcadas abaixo refletem o que está no repositório, não o que foi apenas combinado.
 
 ## Pendências em aberto
 
