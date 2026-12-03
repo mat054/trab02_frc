@@ -82,3 +82,4 @@ Os scripts geram `/etc/pf.conf` e `/usr/local/etc/dnsmasq.conf` a partir dos tem
 - FreeBSD Handbook, *Firewalls (PF)* e *Advanced Networking*: https://docs.freebsd.org/en/books/handbook/
 - Manual do dnsmasq: https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html
 - Páginas de manual do FreeBSD: `pf.conf(5)`, `pfctl(8)`, `rc.conf(5)`, `dhclient(8)`, `nc(1)`.
+- Costa, M. A. L. *Conjunto de ensaios didáticos para a experimentação de fundamentos de redes de computadores* (Trabalho de Conclusão de Curso, Engenharia de Software, UnB), práticas 05 (DHCP), 06 (NAT) e 08 (Firewall): https://markinlimac.github.io/monografia-redes/ — consultado para comparar roteiros de laboratório.
