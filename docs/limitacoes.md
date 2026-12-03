@@ -28,4 +28,5 @@
 - **Servidor TCP simples.** `tests/tcp-server.sh` atende uma conexão por vez (netcat em loop) e não sobe sozinho após reiniciar o cliente. Serve para demonstrar o DNAT, não para carga.
 - **ICMP bloqueado por redes externas.** Algumas redes descartam ping; os roteiros trazem plano B por TCP (`fetch`, `curl`, `nc`) e `tcpdump`, para não confundir bloqueio da rede com falha do NAT.
 - **`rollback.sh` é parcial.** Desliga PF, dnsmasq, a LAN e o repasse de pacotes, mas mantém a WAN, os pacotes instalados e os arquivos de configuração (com backups `.bak.<data>`), para que `apply.sh` reconstrua tudo.
+- **Ajustes manuais não persistem.** Bloqueios de cliente, `dhcp-host=...,ignore` e outras edições feitas à mão em `/etc/pf.conf` ou `/usr/local/etc/dnsmasq.conf` (`docs/instalacao.md`, seção 9) são perdidos quando `02-setup-firewall.sh`, `03-setup-dhcp.sh` ou `apply.sh` rodam de novo, porque esses scripts regeram os arquivos a partir dos templates. Mudanças permanentes devem ir para `config/lab.env` ou para os templates.
 - **`doas` sem senha.** Na VM de desenvolvimento, o usuário administrador usa `doas` com `nopass`. No laboratório, rodar os scripts como root.
